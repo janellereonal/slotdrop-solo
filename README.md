@@ -4,7 +4,7 @@ ITMGT 45.03 Individual Finals · Janelle Reonal
 
 A three-screen storefront for **SlotDrop**, my group's business. SlotDrop sells the seats that Metro Manila craft studios release shortly before a session, at 10% off the studio's published price. The customer gets a cheaper seat and the studio fills a chair that would otherwise sit empty.
 
-This is my solo build: my own Supabase project, my own repo and my own code. It shares the business idea and studio data with my group (Group 1), not the code.
+This is my solo build: my own Supabase project, repo and code. It shares only the business idea and studio data with my group (Group 1).
 
 ## Screens
 
@@ -40,7 +40,7 @@ React 18 and Babel load from a CDN. There is no build step, no npm and no node_m
 | ViewModel | `CatalogViewModel.js`, `DetailViewModel.js`, `HomeViewModel.js`, `AppViewModel.js` | State, the seat-status field, actions (search, filter, retry) and the address-bar route. Consumed as hooks. No DOM, no fetch |
 | View | `Catalog.js`, `Detail.js`, `Home.js`, `States.js`, `App.js` (JSX) | Drawing one state. No fetch, no state of its own, no rules |
 
-`format.js` only formats pesos for the Views. Babel compiles each JSX file on its own, so each View registers itself with a small helper in `index.html`, and `App.js` starts the page once all of them have loaded.
+`format.js` only formats pesos. Babel compiles each JSX file separately, so each View registers itself through a small helper in `index.html` and `App.js` starts once all are loaded.
 
 ## Tables
 
@@ -58,4 +58,8 @@ The seed has 8 sessions from Laro Ceramics, Bumi & Ashe, AMT Ceramics, Sip & Gog
 - There is no checkout yet. `orders` and `order_items` exist but stay empty.
 - The publishable key is visible in DevTools by design. Row Level Security, not secrecy, is what protects the data.
 - Free Supabase projects pause after about a week without traffic. Open the dashboard before grading if the List shows an error.
-- Babel compiles the JSX in the browser, so the Console shows Babel's expected "in-browser transformer" warning.
+- The Console shows Babel's expected "in-browser transformer" warning.
+
+## Evidence
+
+`docs/network-list.png` (list request and JSON response), `docs/network-list-headers.png` (same request: full query string and status 200), `docs/console-error.png` (request broken on purpose: Console error beside the error state), `docs/predict-then-run.md`.
